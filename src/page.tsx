@@ -9,9 +9,10 @@ import { LanguagePicker, useLanguage } from "./i18n";
 import { Celebration, type Flight } from "./celebration";
 import { playMusic } from "./music";
 import { readerArt } from "./bunny";
+import { AccessCard } from "./access";
 
 const blank: Draft = { name: "", message: "", ornament: "bauble" };
-type View = "write" | "edit" | "read" | "list" | "share" | null;
+type View = "write" | "edit" | "read" | "list" | "share" | "access" | null;
 
 async function requestTree(method = "GET", draft?: Draft): Promise<Tree> {
   const reply = await fetch("/api/wishes", {
@@ -291,6 +292,9 @@ export default function Home() {
             {t("first")}
           </p>
         )}
+        <button className="access-link" type="button" onClick={() => show("access")}>
+          {unlocked ? t("saveAccess") : t("already")}
+        </button>
       </div>
       <div className={"notification" + (announcement ? " visible" : "")} role="status">
         {announcement && (
@@ -317,6 +321,13 @@ export default function Home() {
             />
           )}
           {view === "share" && <ShareCard />}
+          {view === "access" && <AccessCard unlocked={unlocked} restored={data => {
+            generation.current++;
+            setTree(data);
+            setLoaded(true);
+            setOffline(false);
+            setView("list");
+          }} />}
           {view === "list" && tree.mine !== null && (
             <Collection items={tree.items} mine={tree.mine} read={read} edit={edit} />
           )}

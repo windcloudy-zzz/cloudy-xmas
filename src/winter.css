@@ -772,6 +772,21 @@ dialog.flight[open] {
 :lang(en) h1 .weather {
   margin-right: 0.02em;
 }
+.access-link {
+  display: block;
+  margin: 6px auto 0;
+  color: #24415e;
+  font-size: 0.79rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 5px 12px;
+  text-shadow: 0 1px 4px #fff, 0 0 8px #fff;
+}
+.access-link:hover { color: #486e83; }
+.footer:has(.access-link) { top: auto; bottom: max(12px, 2cqh); }
+.access-card .access-key { display: block; margin: 0 auto 12px; color: #b68a43; }
+.access-card textarea { height: auto; min-height: 100px; padding: 12px; font-family: monospace; font-size: 0.94rem; }
+.access-card .access-note { color: #687268; text-align: center; font-size: 0.82rem; line-height: 1.6; margin: 21px 0 0; }
 .tier {
   --charm: calc(clamp(32px, 6.15cqh, 104px) * var(--size));
   position: absolute;
